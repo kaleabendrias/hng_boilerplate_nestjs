@@ -28,4 +28,19 @@ public class Employee
         };
     }
 
+    public void UpdateDetails(string? firstName, string? lastName, string? email, string? role)
+    {
+        if (!string.IsNullOrWhiteSpace(firstName))
+            FirstName = firstName.Trim();
+        
+        if (!string.IsNullOrWhiteSpace(lastName))
+            LastName = lastName.Trim();
+        
+        if (!string.IsNullOrWhiteSpace(email))
+            Email = email.Trim().ToLowerInvariant();
+        
+        if (!string.IsNullOrWhiteSpace(role))
+            Role = role;
+    }
+
 }

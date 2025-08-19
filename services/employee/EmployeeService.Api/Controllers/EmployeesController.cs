@@ -55,4 +55,49 @@ public class EmployeeController(
         return CreatedAtAction(nameof(List), new { id = response.Id }, response);
 
     }
+
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult<EmployeeResponse>> GetById(Guid id, CancellationToken ct)
+    {
+        var employee = await repo.GetByIdAsync(id, ct);
+        if (employee is null)
+            return NotFound(new { message = "Employee not found" });
+        return Ok(mapper.Map<EmployeeResponse>(employee));
+    }
+
+    [HttpGet("email/{email}")]
+    public async Task<ActionResult<EmployeeResponse>> GetByEmail(string email, CancellationToken ct)
+    {
+        var employee = await repo.GetByEmailAsync(email.ToLowerInvariant(), ct);
+        if (employee is null)
+            return NotFound(new { message = "Employee not found" });
+        return Ok(mapper.Map<EmployeeResponse>(employee));
+    }
+
+    [HttpPut("{id:guid}")]
+    public async Task<ActionResult<EmployeeResponse>> Update(Guid id, [FromBody] EmployeeUpdateRequest request, CancellationToken ct)
+    {
+        var employee = await repo.GetByIdAsync(id, ct);
+        if (employee is null)
+            return NotFound(new { message = "Employee not found" });
+
+        employee.UpdateDetails(request.FirstName, request.LastName, request.Email, request.Role);
+
+        await repo.UpdateAsync(employee, ct);
+        await repo.SaveChangesAsync(ct);
+
+        return Ok(mapper.Map<EmployeeResponse>(employee));
+    }
+
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken ct)
+    {
+        var employee = await repo.GetByIdAsync(id, ct);
+        if (employee is null)
+            return NotFound(new { message = "Employee not found" });
+        // SOFT DELETE: implement soft delete
+        await repo.DeleteAsync(employee, ct);
+        await repo.SaveChangesAsync(ct);
+        return NoContent();
+    }
 }

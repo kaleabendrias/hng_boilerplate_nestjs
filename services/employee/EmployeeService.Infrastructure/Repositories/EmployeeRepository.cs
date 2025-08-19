@@ -19,6 +19,18 @@ public class EmployeeRepository(EmployeeDbContext db) : IEmployeeRepository
     public async Task<List<Employee>> ListAsync(CancellationToken ct)
     => await db.Employees.AsNoTracking().ToListAsync(ct);
 
+    public Task UpdateAsync(Employee employee, CancellationToken ct)
+    {
+        db.Employees.Update(employee);
+        return Task.CompletedTask;
+    }
+
+    public async Task DeleteAsync(Employee employee, CancellationToken ct = default)
+    {
+        db.Employees.Remove(employee);
+        await db.SaveChangesAsync(ct);
+    }
+
     public Task SaveChangesAsync(CancellationToken ct)
     => db.SaveChangesAsync(ct);
 }
