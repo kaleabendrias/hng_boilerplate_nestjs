@@ -1,16 +1,29 @@
 version: "3.9"
 services:
-  postgres-employee:
+  postgres-hrms:
     image: postgres:16
-    container_name: postgres-employee
+    container_name: postgres-hrms
     environment:
-      POSTGRES_USER: empuser
-      POSTGRES_PASSWORD: emppass
-      POSTGRES_DB: employeedb
+      POSTGRES_USER: hrmsuser
+      POSTGRES_PASSWORD: hrmspass
+      POSTGRES_DB: hrmsdb
     ports:
-      - "5434:5432"
+      - "5434:5432"  # host:container
     volumes:
-      - employee_data:/var/lib/postgresql/data
+      - hrms_data:/var/lib/postgresql/data
+
+  postgres-payroll:
+    image: postgres:16
+    container_name: postgres-payroll
+    environment:
+      POSTGRES_USER: payrolluser
+      POSTGRES_PASSWORD: payrollpass
+      POSTGRES_DB: payrolldb
+    ports:
+      - "5435:5432"
+    volumes:
+      - payroll_data:/var/lib/postgresql/data
 
 volumes:
-  employee_data:
+  hrms_data:
+  payroll_data:

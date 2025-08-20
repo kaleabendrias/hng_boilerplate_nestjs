@@ -1,5 +1,6 @@
 using System.Reflection;
 using AutoMapper;
+using EmployeeService.Application.Departments.Mappings;
 using EmployeeService.Application.Employees.Mappings;
 using EmployeeService.Application.Employees.Validators;
 using EmployeeService.Domain.Abstractions;
@@ -21,15 +22,26 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 
+builder.Services.AddMediatR(cfg =>
+{
+    cfg.RegisterServicesFromAssembly(typeof(EmployeeService.Application.AssemblyMarker).Assembly);
+});
+
 // EF Core
 builder.Services.AddDbContext<EmployeeDbContext>(opt =>
     opt.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
 // Repositories
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
 
 // AutoMapper
-builder.Services.AddAutoMapper(cfg => cfg.AddProfile<EmployeeMappingProfile>());
+builder.Services.AddAutoMapper(cfg =>
+{
+    cfg.AddProfile<EmployeeMappingProfile>();
+    cfg.AddProfile<DepartmentMappingProfile>();
+}
+);
 
 // FluentValidation
 builder.Services.AddFluentValidationAutoValidation();

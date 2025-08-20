@@ -14,6 +14,22 @@ public class Employee
 
     public string Role { get; private set; } = "employee"!;
 
+    // Department relationship
+    public Guid? DepartmentId { get; set; }
+    public Department? Department { get; set; }
+
+
+    public Guid? PositionId { get; set; }
+    public Position? Position { get; set; }
+
+
+    public ICollection<Attendance> Attendances { get; set; } = new List<Attendance>();
+
+
+    public ICollection<LeaveRequest> LeaveRequests { get; set; } = new List<LeaveRequest>();
+
+
+
     private Employee() { }
 
     public static Employee Create(string first, string last, string email, string passwordHash, string role = "employee")
@@ -32,13 +48,13 @@ public class Employee
     {
         if (!string.IsNullOrWhiteSpace(firstName))
             FirstName = firstName.Trim();
-        
+
         if (!string.IsNullOrWhiteSpace(lastName))
             LastName = lastName.Trim();
-        
+
         if (!string.IsNullOrWhiteSpace(email))
             Email = email.Trim().ToLowerInvariant();
-        
+
         if (!string.IsNullOrWhiteSpace(role))
             Role = role;
     }
